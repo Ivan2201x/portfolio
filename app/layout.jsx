@@ -1,3 +1,4 @@
+import { JetBrains_Mono } from 'next/font/google';
 import { Providers } from './providers';
 import './globals.css';
 
@@ -37,9 +38,16 @@ export const metadata = {
   },
 };
 
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-jetbrains',
+});
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="light">
+    <html lang="en" className={mono.variable}>
       <body>
         <a href="#home" className="skip-link">
           Skip to content

@@ -25,17 +25,18 @@ export default function Aboutme() {
         >
           <Image
             alt="Ivan Puga Macias"
-            src="/IvanFoto.png"
+            src="/ivan.jpeg"
             maxW="220px"
             w="full"
-            borderRadius="1.25rem"
-            border="3px solid white"
-            boxShadow="0 16px 40px rgba(15, 23, 42, 0.1)"
+            border="1px solid rgba(255,255,255,0.18)"
+            outline="1px solid"
+            outlineColor="accent.500"
+            outlineOffset="6px"
             objectFit="cover"
             flexShrink={0}
           />
 
-          <Box color="slate.700" fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.8">
+          <Box color="whiteAlpha.800" fontSize={{ base: 'sm', md: 'md' }} lineHeight="1.9">
             <Text mb={4}>
               My name is Ivan Jose Puga Macias, a passionate Full Stack Developer from Ecuador.
               I&apos;m committed to expanding my technical skills and achieving excellence in software

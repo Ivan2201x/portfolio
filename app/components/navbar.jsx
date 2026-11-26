@@ -21,7 +21,7 @@ function Navbar() {
   };
 
   const linkClass =
-    'px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300';
+    'px-3 py-2 text-sm text-neutral-400 hover:text-white transition-colors before:content-["./"] before:text-[#ff2bd6] before:opacity-0 hover:before:opacity-100';
 
   return (
     <Box
@@ -29,9 +29,9 @@ function Navbar() {
       position="sticky"
       top={0}
       zIndex={1000}
-      bg="#0f172a"
-      boxShadow="0 4px 20px rgba(0, 0, 0, 0.25)"
-      borderBottom="1px solid rgba(255, 255, 255, 0.08)"
+      bg="rgba(10, 10, 11, 0.85)"
+      backdropFilter="blur(8px)"
+      borderBottom="1px solid rgba(255, 255, 255, 0.12)"
     >
       <Box
         as="nav"
@@ -44,8 +44,8 @@ function Navbar() {
         justifyContent="space-between"
         alignItems="center"
       >
-        <a href="#home" className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          Ivan<span className="text-indigo-400">.</span>
+        <a href="#home" className="text-lg sm:text-xl font-bold text-white">
+          <span className="text-[#ff2bd6]">~/</span>ivan<span className="text-[#ff2bd6] animate-pulse">_</span>
         </a>
 
         <ul className="hidden lg:flex gap-1">
@@ -66,7 +66,7 @@ function Navbar() {
           display={{ base: 'flex', lg: 'none' }}
           variant="ghost"
           color="white"
-          _hover={{ bg: 'whiteAlpha.200' }}
+          _hover={{ bg: 'whiteAlpha.100', color: 'accent.500' }}
         />
       </Box>
 

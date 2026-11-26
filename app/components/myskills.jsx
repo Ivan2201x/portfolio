@@ -36,7 +36,7 @@ const SKILL_CATEGORIES = [
     title: 'Frontend',
     items: [
       { label: 'React', icon: FaReact, color: '#61dafb' },
-      { label: 'Next.js', icon: SiNextdotjs, color: '#000000' },
+      { label: 'Next.js', icon: SiNextdotjs, color: '#ffffff' },
       { label: 'Bootstrap', icon: SiBootstrap, color: '#7952B3' },
     ],
   },
@@ -47,7 +47,7 @@ const SKILL_CATEGORIES = [
       { label: 'TypeScript', icon: SiTypescript, color: '#3178c6' },
       { label: 'Java', icon: FaJava, color: '#007396' },
       { label: 'Oracle JD Edwards', icon: SiOracle, color: '#F80000' },
-      { label: 'REST APIs', icon: FaPlug, color: '#2D3748' },
+      { label: 'REST APIs', icon: FaPlug, color: '#cbd5e1' },
     ],
   },
   {
@@ -64,7 +64,7 @@ const SKILL_CATEGORIES = [
     items: [
       { label: 'AWS', icon: FaAws, color: '#FF9900' },
       { label: 'DigitalOcean', icon: SiDigitalocean, color: '#0080FF' },
-      { label: 'VPS', icon: FaServer, color: '#4A5568' },
+      { label: 'VPS', icon: FaServer, color: '#cbd5e1' },
     ],
   },
   {
@@ -132,8 +132,8 @@ export default function Myskills() {
         <Box display="grid" gridTemplateColumns={{ base: '1fr', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }} gap={4}>
           {SKILL_CATEGORIES.map(({ title, items }) => (
             <Box key={title} className="skill-group panel-hover">
-              <Text fontWeight="700" fontSize="sm" mb={4} color="slate.700" letterSpacing="0.04em" textTransform="uppercase">
-                {title}
+              <Text fontWeight="700" fontSize="sm" mb={4} color="white" letterSpacing="0.04em">
+                <Text as="span" color="accent.500">#</Text> {title.toLowerCase()}
               </Text>
               <HStack spacing={4} flexWrap="wrap">
                 {items.map(({ label, icon, color, src }) => (

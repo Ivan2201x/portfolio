@@ -40,11 +40,11 @@ const PROJECTS = [
     secondaryImageAlt: 'OPTRAX core modules dashboard',
     tech: [
       { label: 'React', icon: FaReact, color: '#61dafb' },
-      { label: 'Next.js', icon: SiNextdotjs, color: '#000' },
+      { label: 'Next.js', icon: SiNextdotjs, color: '#fff' },
       { label: 'Node.js', icon: FaNodeJs, color: '#339933' },
       { label: 'TypeScript', icon: SiTypescript, color: '#3178c6' },
       { label: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
-      { label: 'REST APIs', icon: FaPlug, color: '#2D3748' },
+      { label: 'REST APIs', icon: FaPlug, color: '#cbd5e1' },
       { label: 'AWS', icon: FaAws, color: '#FF9900' },
       { label: 'Docker', icon: FaDocker, color: '#2496ED' },
       { label: 'Computer Vision', icon: FaEye, color: '#805AD5' },
@@ -166,15 +166,15 @@ function ProjectVisual({ project }) {
       display="flex"
       alignItems="center"
       justifyContent="center"
-      bg={`linear-gradient(135deg, ${project.placeholderColor}22, ${project.placeholderColor}44)`}
+      bg="#0d0d0f"
       borderLeft={{ base: 'none', md: '1px solid' }}
       borderTop={{ base: '1px solid', md: 'none' }}
-      borderColor="gray.200"
+      borderColor="whiteAlpha.200"
     >
       <Text
         fontSize={{ base: 'xl', md: '2xl' }}
         fontWeight="bold"
-        color={project.placeholderColor}
+        color="whiteAlpha.900"
         textAlign="center"
         px={4}
       >
@@ -191,36 +191,39 @@ function ProjectCard({ project }) {
       overflow="hidden"
       variant="outline"
       w="full"
-      bg="rgba(255,255,255,0.88)"
-      borderColor="rgba(79,70,229,0.12)"
-      borderRadius="1.25rem"
-      boxShadow="0 12px 40px rgba(15, 23, 42, 0.08)"
+      bg="var(--color-surface)"
+      color="var(--color-text)"
+      borderColor="whiteAlpha.200"
+      borderLeft="2px solid"
+      borderLeftColor="accent.500"
+      borderRadius="0"
+      boxShadow="none"
       minH={{ base: 'auto', md: '360px' }}
     >
       <Stack flex="1" justify="space-between">
         <CardBody>
           <HStack spacing={2} mb={2} flexWrap="wrap">
             {project.featured && (
-              <Badge colorScheme="cyan" fontSize="xs">
-                Featured Project
+              <Badge bg="accent.500" color="#0a0a0b" fontSize="xs" textTransform="lowercase">
+                featured
               </Badge>
             )}
             {project.company && (
-              <Badge colorScheme="gray" fontSize="xs" variant="outline">
+              <Badge fontSize="xs" bg="transparent" color="whiteAlpha.700" border="1px solid" borderColor="whiteAlpha.300" boxShadow="none" textTransform="none">
                 {project.company}
               </Badge>
             )}
           </HStack>
-          <Heading size="md" mb={2} color="slate.900">
+          <Heading size="md" mb={2} color="white" fontWeight="700">
             {project.title}
           </Heading>
-          <Text py="2" color="slate.600" lineHeight="1.7" className="text-justify">
+          <Text py="2" color="whiteAlpha.700" fontSize="sm" lineHeight="1.8">
             {project.description}
           </Text>
         </CardBody>
         <CardFooter gap={4} flexWrap="wrap" alignItems="center">
-          <Text fontSize="sm" fontWeight="700" color="slate.700">
-            Tech Stack
+          <Text fontSize="sm" fontWeight="600" color="accent.500">
+            $ stack
           </Text>
           <HStack spacing={4} flexWrap="wrap">
             {project.tech.map(({ label, icon, color, src }) => (
@@ -255,7 +258,7 @@ export default function Projects() {
 
         <Box maxW="60rem" mx="auto">
         <Box position="relative">
-          <Box overflow="hidden" borderRadius="md">
+          <Box overflow="hidden">
             <Box
               display="flex"
               transition="transform 0.5s ease-in-out"
@@ -280,10 +283,12 @@ export default function Projects() {
                 top="50%"
                 transform="translateY(-50%)"
                 zIndex={2}
-                colorScheme="purple"
-                borderRadius="full"
+                bg="#0a0a0b"
+                color="accent.500"
+                border="1px solid"
+                borderColor="accent.500"
+                _hover={{ bg: 'accent.500', color: '#0a0a0b' }}
                 size="sm"
-                boxShadow="md"
               />
               <IconButton
                 icon={<ChevronRightIcon boxSize={6} />}
@@ -294,10 +299,12 @@ export default function Projects() {
                 top="50%"
                 transform="translateY(-50%)"
                 zIndex={2}
-                colorScheme="purple"
-                borderRadius="full"
+                bg="#0a0a0b"
+                color="accent.500"
+                border="1px solid"
+                borderColor="accent.500"
+                _hover={{ bg: 'accent.500', color: '#0a0a0b' }}
                 size="sm"
-                boxShadow="md"
               />
             </>
           )}
@@ -314,10 +321,9 @@ export default function Projects() {
                 onClick={() => goTo(index)}
                 w={index === current ? 3 : 2.5}
                 h={index === current ? 3 : 2.5}
-                borderRadius="full"
-                bg={index === current ? 'purple.500' : 'gray.300'}
+                bg={index === current ? 'accent.500' : 'whiteAlpha.300'}
                 transition="all 0.2s"
-                _hover={{ bg: index === current ? 'purple.600' : 'gray.400' }}
+                _hover={{ bg: index === current ? 'accent.600' : 'whiteAlpha.500' }}
               />
             ))}
           </HStack>

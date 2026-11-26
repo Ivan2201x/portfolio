@@ -52,17 +52,17 @@ export default function Contact() {
               _hover={{ textDecoration: 'none', color: 'inherit' }}
             >
               {type === 'image' ? (
-                <Image alt={label} src={src} boxSize={6} />
+                <Image alt={label} src={src} boxSize={6} filter="grayscale(1) invert(1)" />
               ) : (
-                <Box p={2} borderRadius="lg" bg="rgba(99, 102, 241, 0.2)">
-                  <Icon as={icon} boxSize={5} color="indigo.200" />
+                <Box p={2} border="1px solid" borderColor="whiteAlpha.200">
+                  <Icon as={icon} boxSize={5} color="accent.500" />
                 </Box>
               )}
               <Box>
-                <Text fontSize="xs" fontWeight="700" textTransform="uppercase" color="indigo.200">
-                  {label}
+                <Text fontSize="xs" fontWeight="700" color="accent.500">
+                  {label.toLowerCase()}
                 </Text>
-                <Text fontWeight="600" color="white">
+                <Text fontWeight="500" color="white" fontSize="sm">
                   {value}
                 </Text>
               </Box>

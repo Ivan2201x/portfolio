@@ -1,8 +1,8 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-slate-950 text-center py-6 px-4">
-      <p className="text-sm text-slate-400">
-        © {new Date().getFullYear()} Ivan Puga Macias. All rights reserved.
+    <footer className="border-t border-white/10 bg-[#060607] text-center py-6 px-4">
+      <p className="text-xs text-neutral-500">
+        <span className="text-[#ff2bd6]">$</span> echo &quot;© {new Date().getFullYear()} Ivan Puga Macias&quot;
       </p>
     </footer>
   );
