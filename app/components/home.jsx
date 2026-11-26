@@ -37,8 +37,8 @@ export default function Home() {
         <Box position="relative">
           <Box
             position="absolute"
-            inset="-8px"
-            transform="translate(10px, 10px)"
+            inset="0"
+            transform="translate(12px, 12px)"
             border="1px solid"
             borderColor="accent.500"
           />
